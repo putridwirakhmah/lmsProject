@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course Detail</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+    body {
+        background: #faf8f8;
+        font-family: Arial, sans-serif;
+    }
+    .layout {
+        display: flex;
+    }
+    /* Sidebar */
+    .sidebar {
+        width: 280px;
+        background: #ffefef;
+        padding: 20px;
+        border-right: 1px solid #dddddd;
+        min-height: 100vh;
+        overflow-y: auto;
+    }
+    .sidebar h2 {
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .sidebar .menu-section {
+        border: 1px solid #f5b5b5; /* border luar section */
+        border-radius: 8px;
+        margin-bottom: 12px;
+        overflow: hidden; /* supaya isi tetap rapi */
+    }
+
+    
+    .sidebar .menu-item {
+        background: #ffacaca3;
+        padding: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .sidebar .menu-item:hover {
+        background: #ffaeae;
+    }
+
+    .menu-content {
+        display: none;
+        background: #ffffff;
+        border-top: 1px solid #ffe4e4; /* garis pemisah antara header dan isi */
+        padding: 8px 15px;
+    }
+    .menu-content.show {
+        display: block;
+    }
+
+    .menu-arrow {
+    transition: transform 0.2s ease;
+    }
+
+    .menu-item.active .menu-arrow {
+    transform: rotate(180deg); /* memutar panah ke atas */
+    }
+
+    /* Content Area */
+    .content {
+        flex: 1;
+        padding: 20px;
+    }
+    .course-box {
+        background: #ffffff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+    }
+    .header-banner {
+        width: 100%;
+        background: linear-gradient(135deg, #990000, #660000);
+        color: #fff;
+        padding: 30px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+    .header-banner h1 {
+        font-size: 24px;
+        font-weight: bold;
+        color: #fff;
+    }
+    .header-banner p {
+        margin: 0;
+        font-size: 14px;
+        color: #fff;
+    }
+    /* Tabs */
+    .tabs {
+        display: flex;
+        border-bottom: 2px solid #eee;
+        margin-bottom: 20px;
+    }
+    .tabs a {
+        padding: 10px 15px;
+        text-decoration: none;
+        color: #333;
+        font-weight: 600;
+    }
+    .tabs a.active {
+        color: rgb(110, 15, 15);
+        border-bottom: 3px solid rgba(110, 15, 15, 0.772);
+    }
+
+    .video-player {
+        width: 100%;      /* mengikuti lebar konten */
+        max-width: 720px; /* batas maksimal */
+        aspect-ratio: 16/9; 
+        border-radius: 8px;
+        display: block;
+        margin: 0 auto;   /* supaya di tengah */
+    }
+</style>
+</head>
+
+<head>
+    <meta charset="utf-8">
+    <title>eLEARNING - eLearning HTML Template</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- Navbar Start -->
+    <nav class="navbar navbar-expand-lg bg-white navbar-light shadow sticky-top p-0">
+        <a href="index.html" class="navbar-brand d-flex align-items-center px-4 px-lg-5">
+            <h2 class="m-0 text-primary"><i class="fa fa-book me-3"></i>PITCAR</h2>
+        </a>
+        <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav ms-auto p-4 p-lg-0">
+                <a href="index.html" class="nav-item nav-link">Home</a>
+                <a href="about.html" class="nav-item nav-link">About</a>
+                <a href="courses.html" class="nav-item nav-link active">Courses</a>
+                <a href="contact.html" class="nav-item nav-link">Help</a>
+            </div>
+            <a href="" class="btn btn-primary py-4 px-lg-5 d-none d-lg-block">LOGIN</a>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+<div class="layout">
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <a href="courses.html" class="nav-item mb-3 nav-link" style="font-size: 20px; font-weight: bold;">Course Menu</a>
+        <div class="menu-section">
+            <div class="menu-item">Introduction <span class="menu-arrow">▼</span></div>
+            <div class="menu-content">
+                <a href="#" onclick="showPendahuluan()">Modul Pendahuluan</a><br>
+            </div>
+        </div>
+        <div class="menu-section">
+            <div class="menu-item">Inventory (Part Tidak Lengkap)<span class="menu-arrow">▼</span></div>
+            <div class="menu-content">
+                <a href="#" onclick="showMateriA()">Materi A</a><br>
+                <a href="#" onclick="showMateriB()">Materi B</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+        <div class="header-banner">
+            <div class="text-center">
+            <p>Pembelajaran Odoo Pitcar</p>
+            <div class="text-center mb-3"></div>
+            <h1>INVENTORY</h1>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <a href="#" class="active">Course</a>
+            <a href="gradeInventory.html" onclick="showGrades()">Grades</a>
+        </div>
+
+        <!-- Konten Materi Pendahuluan-->
+         <div id="pendahuluan-content" class="course-box">
+            <h3>Introduction</h3>
+            <p>Inventory berfungsi untuk mengelola persediaan barang yang ada di gudang, 
+                baik barang yang masuk maupun barang yang keluar.</p>
+        </div>
+
+        <!-- Konten Materi A -->
+         <div id="materi-a-content" class="course-box">
+            <h3>Alur Purchase Secara Lunas/Tunai</h3>
+            <div class="position-relative overflow-hidden">
+                <video controls class="video-player mb-4">
+                        <source src="https://drive.google.com/file/d/19_15YQQIoaQ4YlA6Fjk4eC1BD5lg_6ge/view?usp=sharing" type="video/mp4" />
+                </video><br>
+            </div>
+        </div>
+
+        <!-- Konten Materi B -->
+        <div id="materi-b-content" class="course-box" style="display:none;">
+            <h3>Materi B - Dokumen Pembelajaran</h3>
+            <iframe src="materi/materi-b.pdf" width="100%" height="600px" style="border:none; border-radius:8px;"></iframe>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.querySelectorAll('.menu-item').forEach(header => {
+        header.addEventListener('click', () => {
+            header.classList.toggle('active');
+            header.nextElementSibling.classList.toggle('show');
+        });
+    });
+    // Ganti tampilan konten Materi A dan B
+    function showPendahuluan() {
+        document.getElementById('pendahuluan-content').style.display = 'block';
+        document.getElementById('materi-a-content').style.display = 'none';
+        document.getElementById('materi-b-content').style.display = 'none';
+    }
+    function showMateriA() {
+        document.getElementById('pendahuluan-content').style.display = 'none';
+        document.getElementById('materi-a-content').style.display = 'block';
+        document.getElementById('materi-b-content').style.display = 'none';
+    }
+    function showMateriB() {
+        document.getElementById('pendahuluan-content').style.display = 'none';
+        document.getElementById('materi-a-content').style.display = 'none';
+        document.getElementById('materi-b-content').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
